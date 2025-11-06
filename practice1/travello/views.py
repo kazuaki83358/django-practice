@@ -5,7 +5,24 @@ def index(request):
     dest1 = Destination(
         name='Maldives',
         description='Beautiful island with beaches and luxury resorts.',
-        price=50000.00
+        price=550.00,
+        image_url='destination_3.jpg'
     )
 
-    return render(request, 'index.html', {'dest1': dest1})
+    dest2 = Destination(
+        name='Switzerland',
+        description='Scenic landscapes with mountains and lakes.',
+        price=750.00,
+        image_url='destination_2.jpg'
+    )
+
+    dest3 = Destination(
+        name='Italy',
+        description='Rich history, art, and delicious cuisine.',
+        price=650.00,
+        image_url='destination_1.jpg'
+    )
+
+    dests = [dest1, dest2, dest3]
+
+    return render(request, 'index.html', {'dests': dests})
