@@ -50,3 +50,8 @@ def register(request):
         return redirect('login')   # <-- FIXED HERE
 
     return render(request, 'register.html')
+
+def logout_user(request):
+    auth.logout(request)
+    messages.success(request, "Logged out successfully!")
+    return redirect('/')
